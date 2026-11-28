@@ -30,6 +30,10 @@ name_set = set(names)
 # Indian (INN/British) names -> US names used by DDInter. Add to this as you review.
 SYNONYMS = {
     "paracetamol": "acetaminophen",
+    "aspirin": "acetylsalicylic acid",
+    "glyceryl trinitrate": "nitroglycerin",
+    "nitroglycerine": "nitroglycerin",
+    "acetylsalicylic acid": "aspirin",
     "amoxycillin": "amoxicillin",
     "tazobactum": "tazobactam",
     "salbutamol": "albuterol",
@@ -53,7 +57,7 @@ SYNONYMS = {
 SALT_WORDS = {
     "hydrochloride", "hcl", "maleate", "sodium", "potassium", "calcium", "magnesium",
     "sulphate", "sulfate", "phosphate", "citrate", "acetate", "tartrate", "succinate",
-    "fumarate", "mesylate", "besylate", "bromide", "hydrobromide", "dihydrate", "decanoate",
+    "fumarate", "mesylate", "besylate", "bromide", "hydrobromide", "dihydrate",
     "monohydrate", "trihydrate", "anhydrous", "proxetil", "axetil", "pivoxil",
     "dipropionate", "propionate", "furoate", "valerate", "disodium", "trometamol",
     "bitartrate", "hyclate", "oxalate", "malate", "napsylate", "esylate", "lysine", "ip", "bp", "usp",

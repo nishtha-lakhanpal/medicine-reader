@@ -2,7 +2,7 @@
 
 Read a photo of an Indian medicine strip or prescription, map each brand (for example "Dolo 650") to its active salts, and warn about duplicate salts and dangerous drug interactions. When the system is not sure, it says so instead of guessing.
 
-> Status: work in progress (Week 1). Data pipeline done; vision reading, app and evaluation coming next.
+> Status: work in progress. Data pipeline, interaction checker, web app and safety tests done (16/16 passing). Photo reading coming next.
 
 ## Why this matters
 
@@ -17,31 +17,56 @@ India sells about 250,000 medicine brands, many sharing the same salts under dif
 
 Raw data is not committed. Download it into `data/raw/ddinter/` and `data/raw/medicines/`.
 
-## Pipeline so far
+## How it works
 
-1. `src/build_data.py` merges the 8 DDInter files, removes duplicate pairs (A-B = B-A), and splits each brand's composition into clean salt names (strengths and brackets removed).
-2. `src/match_salts.py` links Indian salt names to DDInter names in four steps: exact match, synonym (paracetamol -> acetaminophen), salt-form stripping (chlorpheniramine maleate -> chlorpheniramine), and fuzzy matching for spelling variants (reviewed by hand).
+1. `src/build_data.py` merges the 8 DDInter files, removes duplicate pairs (A-B = B-A), and splits each brand's composition into clean salt names.
+2. `src/match_salts.py` links Indian salt names to DDInter names: exact match, synonyms (paracetamol -> acetaminophen, aspirin -> acetylsalicylic acid), salt-form stripping (escitalopram oxalate -> escitalopram), and hand-reviewed fuzzy matching.
+3. `src/checker.py` takes brand or generic names and reports, in order of safety:
+    - **Duplicate salts**: the same drug in two medicines (e.g. paracetamol in Dolo 650 and Combiflam)
+    - **Same drug class**: e.g. two NSAID painkillers, even when DDInter has no data for one of them (`src/drug_classes.py`, 12 classes)
+    - **Pair interactions** from DDInter, sorted Major > Moderate > Minor
+    - **Critical rules**: dangerous pairs DDInter is missing (see below)
+    - **No interaction data**: listed explicitly, never shown as "safe"
+4. **Abstention**: if a name is ambiguous or unclear, the checker refuses to guess and offers "Did you mean" suggestions. Example: "dolo" is refused because Dolo (paracetamol) and Dolol (tramadol) are equally close.
+5. `app/app.py` is a Gradio web app around the checker.
 
-## Results so far
+## Results
 
 | Metric | Value |
 |---|---|
-| Salts matched to DDInter | 951 of 1,703 (56%) |
-| Brands covered (brand-weighted) | 75% (up from 63% with exact match only) |
+| Salts matched to DDInter | 952 of 1,703 (56%) |
+| Brands covered (brand-weighted) | 76% (up from 63% with exact match only) |
+| Safety regression tests | 16 / 16 passing |
+
+### Example
+
+Input: `Dolo 650`, `Combiflam`, `Ecosprin 75`
+
+- Duplicate salt: **paracetamol** in Dolo 650 and Combiflam
+- **Major**: ibuprofen (Combiflam) + aspirin (Ecosprin 75)
+
+### What the tests found
+
+The safety tests (`tests/test_checker.py`) caught three issues that manual testing missed:
+
+1. DDInter lists aspirin as "acetylsalicylic acid", so aspirin interactions were silently missed until a synonym was added.
+2. Typing a generic name like "escitalopram" failed because Indian data stores "escitalopram oxalate".
+3. **DDInter has no entry for sildenafil + nitroglycerin or tramadol + escitalopram**, both well-known dangerous combinations. A curated critical-rules layer (PDE5 inhibitor + nitrate; serotonin-syndrome combinations) now covers these.
 
 ### Known gap
 
-Many drugs common in India are not in DDInter, because it is built mainly from US and international sources: aceclofenac, domperidone, nimesulide, ambroxol, etoricoxib, thiocolchicoside, sulbactam, tazobactam, guaifenesin, nandrolone and others. For these the app reports **"no interaction data available"**, never "safe".
+Many drugs common in India are not in DDInter: aceclofenac, domperidone, nimesulide, ambroxol, etoricoxib, thiocolchicoside, sulbactam, tazobactam, guaifenesin, nandrolone and others. The same-class check partly covers them (e.g. aceclofenac + ibuprofen is flagged as two NSAIDs). Otherwise the app reports **"no interaction data available"**, never "safe". The class and critical-rule lists are curated for a learning project and should be checked against a pharmacology reference such as the WHO ATC index.
 
 ## Roadmap
 
 - [x] Build brand-to-salt and interaction tables
-- [x] Link Indian salt names to DDInter (75% brand coverage)
+- [x] Link Indian salt names to DDInter (76% brand coverage)
+- [x] Interaction checker with abstention, same-class check and critical rules
+- [x] Gradio web app
+- [x] Safety regression tests (16/16)
 - [ ] Labelled test set of 100 strip and prescription photos
 - [ ] Read text with a vision-language model; measure read accuracy
-- [ ] Brand linking with confidence score and abstention
-- [ ] Interaction and duplicate-salt checker
-- [ ] Web demo (Streamlit / Gradio on Hugging Face Spaces)
+- [ ] Deploy on Hugging Face Spaces
 - [ ] Evaluation write-up with failure cases
 
 ## Run it
@@ -52,6 +77,8 @@ python -m venv .venv
 pip install -r requirements.txt
 python src/build_data.py
 python src/match_salts.py
+pytest -v                     # safety tests
+python app/app.py             # web app at http://127.0.0.1:7860
 ```
 
 ## Disclaimer
