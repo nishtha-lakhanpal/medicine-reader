@@ -2,3 +2,6 @@ pandas
 rapidfuzz
 gradio
 pytest
+google-genai
+pillow
+numpy

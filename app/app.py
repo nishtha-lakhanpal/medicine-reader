@@ -24,12 +24,32 @@ CHECKER = Checker()
 LEVEL_ICON = {"Major": "🔴 Major", "Moderate": "🟠 Moderate", "Minor": "🟡 Minor"}
 
 
-def run(text):
-    names = [line.strip() for line in text.replace(",", "\n").splitlines() if line.strip()]
+def read_photo(image_path):
+    """Returns (names, markdown lines) from a photo, or ([], [error line])."""
+    try:
+        from reader import names_for_checker, read_image
+        res = read_image(image_path)
+    except Exception as e:
+        return [], [f"### Read from photo\n- ⚠️ Could not read the photo: {e}"]
+    lines = ["### Read from photo"]
+    if not res["medicines"]:
+        lines.append("- No medicine names found. Try a sharper, closer photo of the name.")
+    for m in res["medicines"]:
+        flag = "" if m["legible"] else " *(partly unreadable)*"
+        lines.append(f"- {m['brand']}{flag}")
+    return names_for_checker(res), lines
+
+
+def run(text, image=None):
+    names = [line.strip() for line in (text or "").replace(",", "\n").splitlines() if line.strip()]
+    photo_lines = []
+    if image:
+        photo_names, photo_lines = read_photo(image)
+        names += photo_names
     if len(names) < 1:
-        return "Enter at least one medicine name."
+        return "\n".join(photo_lines + ["Enter a medicine name or upload a photo."])
     r = CHECKER.check(names)
-    out = ["### Medicines"]
+    out = photo_lines + ["\n### Medicines"]
     for m in r["medicines"]:
         if m["status"] == "ok":
             out.append(f"- **{m['input']}** → {m['brand']} · {', '.join(m['salts'])}")
@@ -78,13 +98,16 @@ def run(text):
 
 demo = gr.Interface(
     fn=run,
-    inputs=gr.Textbox(lines=6, label="Medicine names (one per line)",
-                      placeholder="Dolo 650\nCombiflam\nEcosprin 75"),
+    inputs=[
+        gr.Textbox(lines=6, label="Medicine names (one per line)",
+                   placeholder="Dolo 650\nCombiflam\nEcosprin 75"),
+        gr.Image(type="filepath", label="Or upload a photo of a strip, box or prescription"),
+    ],
     outputs=gr.Markdown(),
     title="Medicine Interaction Checker (India)",
-    description="Type the brand names from your medicine strips. The checker finds the active salts, "
+    description="Type the brand names, or upload a photo of your medicine strips. The checker finds the active salts, "
                 "warns if the same salt appears twice, and flags known drug interactions.",
-    examples=[["Dolo 650\nCombiflam\nEcosprin 75"]],
+    examples=[["Dolo 650\nCombiflam\nEcosprin 75", None]],
     flagging_mode="never",
 )
 
