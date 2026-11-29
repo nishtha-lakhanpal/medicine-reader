@@ -39,10 +39,12 @@ If the generic/salt name is printed (for example "Paracetamol Tablets IP 650 mg"
 Rules:
 - Only report text you can actually see. Never guess or fill in a name from memory.
 - If a name is partly unreadable, still report what you can read and set "legible" to false.
-- Ignore manufacturer names, addresses, batch numbers, prices and expiry dates.
+- If an expiry date (EXP / Expiry / Use before) is printed for that medicine, copy it exactly as
+  printed into "expiry" (e.g. "08/2027", "AUG 2027"); otherwise null. Never guess a date.
+- Ignore manufacturer names, addresses, batch numbers and prices.
 
 Return ONLY JSON, no other text, in this format:
-{"medicines": [{"brand": "...", "generic": "... or null", "legible": true}]}
+{"medicines": [{"brand": "...", "generic": "... or null", "expiry": "... or null", "legible": true}]}
 If no medicine name is visible, return {"medicines": []}."""
 
 
@@ -80,7 +82,18 @@ def _generate(contents, config=None):
     last = None
     for m in candidates:
         try:
-            r = _client().models.generate_content(model=m, contents=contents, config=config)
+            r = None
+            for attempt in range(3):  # free tier: wait and retry on per-minute quota (429)
+                try:
+                    r = _client().models.generate_content(model=m, contents=contents, config=config)
+                    break
+                except Exception as e:
+                    if ("429" in str(e) or "RESOURCE_EXHAUSTED" in str(e)) and attempt < 2:
+                        import time
+                        print(f"[reader] quota hit, waiting 30 s (attempt {attempt + 1}/3)")
+                        time.sleep(30)
+                        continue
+                    raise
             if _WORKING_MODEL != m:
                 _WORKING_MODEL = m
                 print(f"[reader] using model {m}")
@@ -129,6 +142,7 @@ def _parse(text):
         if brand:
             meds.append({"brand": brand,
                          "generic": (x.get("generic") or None),
+                         "expiry": (x.get("expiry") or None),
                          "legible": bool(x.get("legible", True))})
     return {"medicines": meds}
 
@@ -141,6 +155,48 @@ def read_image(path):
     img.thumbnail((1600, 1600))  # smaller upload, still sharp enough to read
     resp = _generate([PROMPT, img], {"response_mime_type": "application/json", "temperature": 0})
     return _parse(resp.text or "")
+
+
+MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def parse_expiry(text):
+    """'08/2027', '8/27', 'AUG 2027', 'Aug-27', '2027-08' -> (2027, 8); unreadable -> None."""
+    if not text:
+        return None
+    t = str(text).strip().lower()
+    m = re.search(r"\b(0?[1-9]|1[0-2])\s*[/\-.]\s*(\d{4}|\d{2})\b", t)
+    if m:
+        y = int(m.group(2))
+        return (2000 + y if y < 100 else y, int(m.group(1)))
+    m = re.search(r"(\d{4})\s*[/\-.]\s*(0?[1-9]|1[0-2])\b", t)
+    if m:
+        return (int(m.group(1)), int(m.group(2)))
+    m = re.search(r"\b([a-z]{3})[a-z]*\.?\s*[\-/ ]?\s*(\d{4}|\d{2})\b", t)
+    if m and m.group(1) in MONTHS:
+        y = int(m.group(2))
+        return (2000 + y if y < 100 else y, MONTHS[m.group(1)])
+    return None
+
+
+def expiry_status(text, today=None):
+    """'expired' / 'expires soon' (within 60 days) / 'ok' / 'unreadable' / None (no date printed).
+    Medicines are usable until the END of the printed month."""
+    import calendar
+    import datetime as dt
+    if not text:
+        return None
+    ym = parse_expiry(text)
+    if not ym:
+        return "unreadable"
+    today = today or dt.date.today()
+    last_day = dt.date(ym[0], ym[1], calendar.monthrange(ym[0], ym[1])[1])
+    if last_day < today:
+        return "expired"
+    if (last_day - today).days <= 60:
+        return "expires soon"
+    return "ok"
 
 
 def names_for_checker(read_result):

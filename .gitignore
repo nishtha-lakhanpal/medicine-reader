@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
+models/
+eval/linker_results.csv
+data/processed/linker_pairs.jsonl
+eval/photos/
+eval/results.csv

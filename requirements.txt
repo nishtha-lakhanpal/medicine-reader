@@ -5,3 +5,4 @@ pytest
 google-genai
 pillow
 numpy
+sentence-transformers

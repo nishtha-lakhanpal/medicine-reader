@@ -1,82 +1,82 @@
 image,true,read,read_ok,linked_to,link_status
-syn_000.png,Afesan,Afesan,True,,abstained
+syn_000.png,Afesan,Afesan,True,Afesan 100mg Tablet,correct
 syn_001.png,Desobit M,Desobit M,True,Desobit M Tablet,correct
-syn_001.png,Mefendic D,Mefendic D,True,Mefendic D 10mg/250mg Tablet,WRONG BRAND
-syn_002.png,Grufen P,Grufen P,True,,abstained
+syn_001.png,Mefendic D,Mefendic D,True,Mefendic D 10mg/250mg Tablet,correct
+syn_002.png,Grufen P,Grufen P,True,Grufen P 100mg/325mg Tablet,correct
 syn_003.png,Cureone SB,Cureone SB,True,Cureone SB Injection,correct
-syn_004.png,Dapamight M,Dapamight M,True,Dapamight M 10mg/1000mg Tablet,WRONG BRAND
+syn_004.png,Dapamight M,Dapamight M,True,Dapamight M 10mg/1000mg Tablet,correct
 syn_005.png,Levo 4U-M,Levo 4U-M,True,Levo 4U-M  Tablet,correct
 syn_006.png,Rabicip-L,Rabicip-L,True,Rabicip-L Capsule SR,correct
 syn_006.png,Jubiglim MV 1,Jubiglim MV 1,True,Jubiglim MV 1 Tablet SR,correct
 syn_007.png,Mecofol-Plus,Mecofol-Plus,True,Mecofol-Plus Injection,correct
-syn_007.png,Sokozole,Sokozole,True,,abstained
-syn_008.png,Monobrite S,Monobrite S,True,Monobrite S 1000mg/500mg Injection,WRONG BRAND
-syn_009.png,Bromolin,Bromolin,True,Bromolin 125 mg/4 mg Tablet DT,WRONG BRAND
+syn_007.png,Sokozole,Sokozole,True,Sokozole 100mg Capsule,correct
+syn_008.png,Monobrite S,Monobrite S,True,Monobrite S 1000mg/500mg Injection,correct
+syn_009.png,Bromolin,Bromolin,True,Bromolin 125 mg/4 mg Tablet DT,correct
 syn_010.png,Artivil Plus DS,Artivil Plus DS,True,Artivil Plus DS  Syrup,correct
 syn_010.png,Zax-KMR,Zax-KMR,True,Zax-KMR Tablet,correct
 syn_011.png,Appirad,Appirad,True,Appirad Syrup,correct
 syn_012.png,Acliff-MR,Acliff-MR,True,Acliff-MR Tablet,correct
-syn_013.png,Hmet,Hmet,True,,abstained
+syn_013.png,Hmet,Hmet,True,Hmet 500mg Tablet,correct
 syn_013.png,Dytor Plus Ls 20,Dytor Plus Ls 20,True,Dytor Plus Ls 20 Tablet,correct
-syn_014.png,Brivapride,Brivapride,True,Brivapride 100mg Tablet,WRONG BRAND
-syn_014.png,Wocol,Wocol,True,Wocol 125mg/5ml Suspension,WRONG BRAND
-syn_015.png,Asier MR,Asier MR,True,Asier MR Tablet,correct
+syn_014.png,Brivapride,Brivapride,True,Brivapride 100mg Tablet,correct
+syn_014.png,Wocol,Wocol,True,Wocol 125mg/5ml Suspension,correct
+syn_015.png,Asier MR,Asier MR,True,,abstained
 syn_016.png,Carcet Forte,Carcet Forte,True,Carcet Forte Tablet,correct
-syn_017.png,Aziwar,Aziwar,True,Aziwar 100mg/5ml Syrup,WRONG BRAND
+syn_017.png,Aziwar,Aziwar,True,Aziwar 100mg/5ml Syrup,correct
 syn_018.png,Cefmol 500,Cefmol 500,True,Cefmol 500 Injection,correct
 syn_019.png,Gebicoff,Gebicoff,True,Gebicoff Syrup,correct
 syn_020.png,Biclo Plus,Biclo Plus,True,Biclo Plus Ointment,correct
-syn_021.png,Ucx,Ucx,True,,abstained
-syn_022.png,Kobal G,Kobal G,True,Kobal G 300mg/500mcg Tablet,WRONG BRAND
-syn_023.png,Yacanor,Yacanor,True,Yacanor 400mg/600mg Tablet,WRONG BRAND
-syn_023.png,Etorva,Etorva,True,,abstained
-syn_024.png,Salzor-Plus,Salzor-Plus,True,Salzor-Plus Tablet Combikit,WRONG BRAND
-syn_025.png,Lomnic P,Lomnic P,True,Lomnic P 100mg/325mg Tablet,WRONG BRAND
-syn_025.png,Olvr D,Olvr D,True,Olvr D 10mg/20mg Capsule,WRONG BRAND
-syn_026.png,Silphex,Silphex,True,Silphex 250mg Tablet DT,WRONG BRAND
+syn_021.png,Ucx,Ucx,True,Ucx 1000mg Injection,correct
+syn_022.png,Kobal G,Kobal G,True,Kobal G 300mg/500mcg Tablet,correct
+syn_023.png,Yacanor,Yacanor,True,Yacanor 400mg/600mg Tablet,correct
+syn_023.png,Etorva,Etorva,True,Etorva 90mg Tablet,correct
+syn_024.png,Salzor-Plus,Salzor-Plus,True,Salzor-Plus Tablet Combikit,correct
+syn_025.png,Lomnic P,Lomnic P,True,Lomnic P 100mg/325mg Tablet,correct
+syn_025.png,Olvr D,Olvr D,True,Olvr D 10mg/20mg Capsule,correct
+syn_026.png,Silphex,Silphex,True,Silphex 250mg Tablet DT,correct
 syn_027.png,Dexrobel-DSR,Dexrobel-DSR,True,Dexrobel-DSR Capsule,correct
-syn_028.png,Iptozol,Iptozol,True,Iptozol 100mg Capsule,WRONG BRAND
+syn_028.png,Iptozol,Iptozol,True,Iptozol 100mg Capsule,correct
 syn_028.png,Floxamel,Floxamel,True,Floxamel Tablet,correct
-syn_029.png,Zoceclo SP,Zoceclo SP,True,Zoceclo P Syrup,correct
-syn_030.png,Tribs,Tribs,True,Tribs D Tablet,correct
-syn_030.png,Joviclav,Joviclav,True,Joviclav 500mg/125mg Tablet,WRONG BRAND
-syn_031.png,Dalgut,Dalgut,True,,abstained
-syn_032.png,Orzin,Orzin,True,,abstained
+syn_029.png,Zoceclo SP,Zoceclo SP,True,Zoceclo SP 100mg/325mg/10mg Tablet,correct
+syn_030.png,Tribs,Tribs,True,Tribs 5 mg/2.5 mg Tablet,correct
+syn_030.png,Joviclav,Joviclav,True,Joviclav 500mg/125mg Tablet,correct
+syn_031.png,Dalgut,Dalgut,True,Dalgut 40mg Tablet,correct
+syn_032.png,Orzin,Orzin,True,Orzin 10mg Tablet,correct
 syn_033.png,Trancodol,Trancodol,True,,abstained
 syn_034.png,Fezone-S 375,Fezone-S 375,True,Fezone-S 375 Injection,correct
-syn_035.png,Empeea,Empeea,True,Empeea 10mg Tablet,WRONG BRAND
-syn_035.png,Vomny,Vomny,True,Vomny 2mg Syrup,WRONG BRAND
+syn_035.png,Empeea,Empeea,True,Empeea 10mg Tablet,correct
+syn_035.png,Vomny,Vomny,True,Vomny 2mg Syrup,correct
 syn_036.png,Domitab P,Domitab P,True,Domitab P  Tablet,correct
-syn_036.png,Depitame Plus,Depitame Plus,True,Depitame Plus 0.5 mg/10 mg Tablet,WRONG BRAND
-syn_037.png,Amipheral,Amipheral,True,Amipheral 100mg Tablet,WRONG BRAND
-syn_037.png,Anerlol,Anerlol,True,Anerlol 50mg Tablet XL,WRONG BRAND
-syn_038.png,Dofyl,Dofyl,True,,abstained
-syn_038.png,Bredium,Bredium,True,Bredium 20mg Injection,WRONG BRAND
+syn_036.png,Depitame Plus,Depitame Plus,True,Depitame Plus 0.5 mg/10 mg Tablet,correct
+syn_037.png,Amipheral,Amipheral,True,Amipheral 100mg Tablet,correct
+syn_037.png,Anerlol,Anerlol,True,Anerlol 50mg Tablet XL,correct
+syn_038.png,Dofyl,Dofyl,True,Dofyl 400mg Tablet,correct
+syn_038.png,Bredium,Bredium,True,Bredium 20mg Injection,correct
 syn_039.png,Alerzicet-Cold,Alerzicet-Cold,True,Alerzicet-Cold Tablet,correct
-syn_040.png,Telsung H,Telsung H,True,Telsung H 40mg/12.5mg Tablet,WRONG BRAND
-syn_041.png,Lintel- AM,,False,,not read
-syn_042.png,Aluno,Aluno,True,Aluno 100mg Tablet,WRONG BRAND
-syn_042.png,Soltop-S,Soltop-S,True,,abstained
-syn_043.png,Imitrust,Imitrust,True,,abstained
+syn_040.png,Telsung H,Telsung H,True,Telsung H 40mg/12.5mg Tablet,correct
+syn_041.png,Lintel- AM,Lintel- AM,True,Lintel- AM Tablet,correct
+syn_042.png,Aluno,Aluno,True,Aluno 100mg Tablet,correct
+syn_042.png,Soltop-S,Soltop-S,True,Soltop-S 3% Ointment,correct
+syn_043.png,Imitrust,Imitrust,True,Imitrust 500 mg/500 mg Injection,correct
 syn_043.png,Thinerve,Thinerve,True,Thinerve Injection,correct
-syn_044.png,Bronfix-O,,False,,not read
-syn_045.png,Livosta,,False,,not read
-syn_046.png,Talis,,False,,not read
-syn_046.png,VENEX,,False,,not read
-syn_047.png,Restotab,,False,,not read
-syn_048.png,Lipidator,,False,,not read
-syn_048.png,Suzon,,False,,not read
-syn_049.png,Resdermobact,,False,,not read
-syn_050.png,Cipromac FC,,False,,not read
-syn_050.png,Aux Tol 600,,False,,not read
-syn_051.png,Dicka Relax,,False,,not read
-syn_052.png,Rabsure D,,False,,not read
-syn_053.png,Zacur,Zacur,True,,abstained
+syn_044.png,Bronfix-O,Bronfix-O,True,Bronfix-O Tablet,correct
+syn_045.png,Livosta,Livosta,True,Livosta 500mg Tablet,correct
+syn_046.png,Talis,Talis,True,Talis 16mg Tablet,correct
+syn_046.png,VENEX,VENEX,True,VENEX 300MG TABLET,correct
+syn_047.png,Restotab,Restotab,True,Restotab 5mg Tablet,correct
+syn_048.png,Lipidator,Lipidator,True,Lipidator 10mg Tablet,correct
+syn_048.png,Suzon,Suzon,True,Suzon 1000mg Injection,correct
+syn_049.png,Resdermobact,Resdermobact,True,Resdermobact Gel,correct
+syn_050.png,Cipromac FC,Cipromac FC,True,Cipromac FC Ointment,correct
+syn_050.png,Aux Tol 600,Aux Tol 600,True,Aux Tol 600 Tablet,correct
+syn_051.png,Dicka Relax,Dicka Relax,True,Dicka Relax 100 mg/2 mg Tablet,correct
+syn_052.png,Rabsure D,Rabsure D,True,Rabsure D 30mg/20mg Capsule,correct
+syn_053.png,Zacur,Zacur,True,Zacur 1500mg Injection,correct
 syn_054.png,Zidpan-IV,Zidpan-IV,True,Zidpan-IV Injection,correct
 syn_054.png,Torget Plus 10,Torget Plus 10,True,Torget Plus 10 Tablet,correct
 syn_055.png,Duokast-M,Duokast-M,True,Duokast-M Syrup,correct
-syn_056.png,Alofen M,Alofen M,True,,abstained
-syn_056.png,Everbliss,Everbliss,True,Everbliss 5mg Tablet,correct
-syn_057.png,Paramag IP,Paramag IP,True,Paramag IP 400mg/325mg Tablet,WRONG BRAND
-syn_058.png,Adicef 100,Adicef 100,True,Adicef 100 Tablet DT,correct
-syn_059.png,Emanzen,Emanzen,True,,abstained
+syn_056.png,Alofen M,Alofen M,True,Alofen M 10mg/120mg Tablet,correct
+syn_056.png,Everbliss,Everbliss,True,Everbliss 10mg Tablet,correct
+syn_057.png,Paramag IP,Paramag IP,True,Paramag IP 400mg/325mg Tablet,correct
+syn_058.png,Adicef 100,,False,,api error
+syn_059.png,Emanzen,Emanzen,True,Emanzen 10mg Tablet,correct
