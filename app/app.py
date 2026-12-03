@@ -119,9 +119,11 @@ def run(text, image=None, conditions=None):
         out.append("- No known Major, Moderate or Minor interactions found")
  
     if unknown:
+        pairs = sorted({f"{i['a'].split(' (')[-1].rstrip(')')} + {i['b'].split(' (')[-1].rstrip(')')}"
+                        for i in unknown})
         out.append("\n### Ask a pharmacist (severity unknown)")
-        for i in unknown:
-            out.append(f"- {i['a']} + {i['b']}")
+        out.append(f"- Our interaction database lists these pairs without a severity: {'; '.join(pairs)}. "
+                   "Mention them to your pharmacist.")
  
     if r["no_interaction_data"]:
         out.append(f"\n### No interaction data\n- {', '.join(r['no_interaction_data'])}: "

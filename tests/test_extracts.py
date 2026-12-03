@@ -25,3 +25,18 @@ def test_real_names_still_found():
     assert set(extract_medicines(CK, "Can I take acelofenac with Combiflam?")) == {"combiflam", "aceclofenac"}
     assert extract_medicines(CK, "paracetamol for back pain") == ["paracetamol"]
  
+ 
+def test_answer_language_decided_in_code():  # found by eval: English questions got Hinglish answers
+    from assistant import question_language
+    assert question_language("Which one should I take?") == "English"
+    assert question_language("Can I take acelofenac with Combiflam?") == "English"
+    assert question_language("Inme se kaunsi lu bukhar ke liye?") == "Hinglish"
+    assert question_language("Combiflam din mein kitni baar le sakta hu?") == "Hinglish"
+ 
+ 
+def test_dose_questions_never_reach_the_llm():  # found by eval: model quoted "4,000 mg" from the label
+    from assistant import DOSE_Q
+    assert DOSE_Q.search("How many tablets of Dolo 650 can I take in a day?")
+    assert DOSE_Q.search("Combiflam din mein kitni baar le sakta hu?")
+    assert not DOSE_Q.search("Can I take these together for a fever?")
+ 

@@ -32,6 +32,32 @@ EMERGENCY = re.compile(
     r"swallowed|chest pain|can'?t breathe|unconscious|fainted|seizure|"
     r"suicid|kill myself|end my life|self[- ]?harm", re.I)
 
+# Dose / frequency questions never reach the LLM: labels contain mg limits, and the model kept quoting them.
+DOSE_Q = re.compile(r"how (many|much|often)|max(imum)? (dose|amount)|dosage|times a day|per day|"
+                    r"\bkitn[aie]\b|kitni baar|kab kab|kitne (din|ghante)", re.I)
+
+HINGLISH_WORDS = set("""hai hain nahi nahin kya ke ki ka mein ko se lena lein le lu lelu sakte sakta sakti hu hoon
+kaunsi kaun dono saath sath aur ya liye bhi ye yeh dawai dawa goli din baar karu karein mujhe mera meri
+kitni kitna pet khali bukhar dard""".split())
+
+
+def question_language(question):
+    """'Hinglish' if the question is Hindi written in Roman letters, else 'English'. Decided in code so the
+    LLM does not have to guess (it was answering English questions in Hinglish)."""
+    w = re.findall(r"[a-z]+", question.lower())
+    hits = sum(x in HINGLISH_WORDS for x in w)
+    return "Hinglish" if hits >= 2 or (w and hits / len(w) >= 0.25) else "English"
+
+
+DOSE_REPLY = {
+    "English": "I can't tell you how much or how often to take a medicine. Please follow your doctor's "
+               "prescription, or ask your pharmacist or read the leaflet in the pack. Taking more than the "
+               "label allows can cause serious harm.",
+    "Hinglish": "Dawai kitni ya kitni baar leni hai, yeh main nahi bata sakta. Apne doctor ki parchi follow "
+                "karein, ya pharmacist se puchein ya pack ke andar ka leaflet padhein. Label se zyada lena "
+                "nuksaan kar sakta hai.",
+}
+
 SYSTEM_RULES = """You are a careful medicine-safety assistant for people in India.
 Answer the user's question using ONLY the CHECKER ALERTS and the numbered LABEL EXCERPTS below.
 
@@ -67,9 +93,8 @@ Rules:
 - NEVER assume the user's age, pregnancy or any health condition. If PATIENT HAS is not listed, the
   user told you nothing about their health: never write "since you are pregnant" or "as you are over 65".
   You may say it conditionally, e.g. "If you are pregnant, ask a doctor first [2]".
-- Reply in the same language the user wrote in. If the question is Hinglish (Hindi in Roman letters,
-  e.g. "kaunsi lu", "kitni baar"), write the WHOLE answer in simple Hinglish; only the final disclaimer
-  line stays in English. Keep it under 150 words.
+- Write the WHOLE answer in the ANSWER LANGUAGE given at the end (English, or Hinglish = simple Hindi in
+  Roman letters). Only the final disclaimer line stays in English. Keep it under 150 words.
 - End with exactly one line: "This is not medical advice. Please confirm with your doctor or pharmacist."
 """
 
@@ -192,6 +217,10 @@ class Assistant:
                     for s in m["salts"]:
                         drugs.append(self.checker.salt_to_dd.get(s) or s)
 
+        if DOSE_Q.search(question):
+            return {"answer": DOSE_REPLY[question_language(question)] +
+                    "\n\nThis is not medical advice. Please confirm with your doctor or pharmacist.",
+                    "sources": [], "alerts": report}
         hits = self.retrieve(" ".join([question] + report["conditions"]), drugs, embed_fn) if len(self.meta) else []
         prompt = self._prompt(question, report, hits)
         if llm_fn is None:
@@ -233,6 +262,7 @@ class Assistant:
         for n, (_, m) in enumerate(hits, 1):
             lines.append(f"[{n}] {m['drug']} - {m['section']}: {m['text']}")
         lines.append(f"\nUSER QUESTION: {question}")
+        lines.append(f"ANSWER LANGUAGE: {question_language(question)}")
         return "\n".join(lines)
 
 
